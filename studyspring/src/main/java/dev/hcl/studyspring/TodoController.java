@@ -26,7 +26,7 @@ public class TodoController {
         return ("Portal");
     }
 
-    @GetMapping ("/{id}")  // here endpoint is not fixed so ("/{id} or {name}") can be used 
+    @GetMapping ("/{id}")  // here endpoint is not fixed so ("/{id} or "/{name}") can be used 
     String todoid(@PathVariable long id)
     {
         return ("Doom is number"+id);
