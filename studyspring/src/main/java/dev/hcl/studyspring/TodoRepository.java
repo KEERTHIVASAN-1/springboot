@@ -1,11 +1,9 @@
 package dev.hcl.studyspring;
 
-import org.springframework.stereotype.Component;
+import dev.hcl.studyspring.model.Todo;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-@Component 
-public class TodoRepository {
-    String getAllTodo( )
-    {
-        return("todoss");
-    }
-}
+public interface TodoRepository extends JpaRepository <Todo ,Long>{
+
+    
+} 

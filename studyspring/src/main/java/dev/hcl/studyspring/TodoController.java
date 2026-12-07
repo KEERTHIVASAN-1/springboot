@@ -1,5 +1,8 @@
 package dev.hcl.studyspring;
+import dev.hcl.studyspring.model.Todo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,12 +20,12 @@ public class TodoController {
 
     @Autowired
     private TodoService todoService;
-    @GetMapping("/strange") //To use GET of /strange comes means Cape will be printed
-    String gettodo()
-    {
-        todoService.printtodo();
-        return ("Cape");
-    }
+    // @GetMapping("/strange") //To use GET of /strange comes means Cape will be printed
+    // String gettodo()
+    // {
+    //     todoService.printtodo();
+    //     return ("Cape");
+    // }
 
     @GetMapping ("/wong") //same as above
     String gettodoass()
@@ -31,9 +34,9 @@ public class TodoController {
     }
 
     @GetMapping ("/{id}")  // here endpoint is not fixed so ("/{id} or "/{name}") can be used 
-    String todoid(@PathVariable long id)
+    ResponseEntity<Todo> getTodobyId(@PathVariable long id)
     {
-        return ("Doom is number"+id);
+        return new ResponseEntity<>(todoService.getTodoById(id),HttpStatus.OK);
     }
 
     @GetMapping ("/damn")
@@ -43,9 +46,10 @@ public class TodoController {
     }
 
     @PostMapping("/create") // The endpoints will be visible so RequestBody sent details in json format not visible to user, cannot work in getmapping
-    String createUser(@RequestBody String body)
+    ResponseEntity<Todo> createUser(@RequestBody Todo todo)
     {
-        return("creates "+ body);
+        todoService.createTodo(todo);
+        return new ResponseEntity<>(todoService.createTodo(todo ), HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")    //the details gets updated using pathvariable
