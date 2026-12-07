@@ -1,4 +1,5 @@
 package dev.hcl.studyspring;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,9 +15,12 @@ import org.springframework.web.bind.annotation.RestController;
                                     // in every below endpoints
 public class TodoController {
 
+    @Autowired
+    private TodoService todoService;
     @GetMapping("/strange") //To use GET of /strange comes means Cape will be printed
     String gettodo()
     {
+        todoService.printtodo();
         return ("Cape");
     }
 
