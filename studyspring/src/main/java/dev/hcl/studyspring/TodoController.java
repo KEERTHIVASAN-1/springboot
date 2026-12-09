@@ -1,7 +1,12 @@
 package dev.hcl.studyspring;
 import dev.hcl.studyspring.model.Todo;
+
+import java.util.List;
+
+import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,6 +25,7 @@ public class TodoController {
 
     @Autowired
     private TodoService todoService;
+
     // @GetMapping("/strange") //To use GET of /strange comes means Cape will be printed
     // String gettodo()
     // {
@@ -27,40 +33,61 @@ public class TodoController {
     //     return ("Cape");
     // }
 
-    @GetMapping ("/wong") //same as above
-    String gettodoass()
+    // @GetMapping ("/wong") //same as above
+    // String gettodoass()
+    // {
+    //     return ("Portal");
+    // }
+
+    //  @GetMapping ("/damn")
+    // String todoidParam(@RequestParam("todoId") long id) //Extracts the key value and bind directly to method argument
+    // {
+    //     return ("Doom is numberss "+id);
+    // }
+
+     @PostMapping("/create") // The endpoints will be visible so RequestBody sent details in json format not visible to user, cannot work in getmapping
+    ResponseEntity<Todo> createUser(@RequestBody Todo todo)
     {
-        return ("Portal");
+        Todo createtodo=todoService.createTodo(todo);
+        return new ResponseEntity<>(createtodo, HttpStatus.CREATED);
     }
 
     @GetMapping ("/{id}")  // here endpoint is not fixed so ("/{id} or "/{name}") can be used 
     ResponseEntity<Todo> getTodobyId(@PathVariable long id)
     {
-        return new ResponseEntity<>(todoService.getTodoById(id),HttpStatus.OK);
+        try
+        {
+            Todo createdTodo=todoService.getTodoById(id);
+            return new ResponseEntity<>(createdTodo,HttpStatus.OK);
+        }
+        catch  (RuntimeException exception){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }  
     }
 
-    @GetMapping ("/damn")
-    String todoidParam(@RequestParam("todoId") long id) //Extracts the key value and bind directly to method argument
+    @GetMapping("/all")
+    ResponseEntity<List<Todo>>getallTodo()
     {
-        return ("Doom is numberss "+id);
+        List<Todo> allTodo=todoService.getallTodo();
+        return new ResponseEntity<List<Todo>>(allTodo,HttpStatus.OK);
     }
 
-    @PostMapping("/create") // The endpoints will be visible so RequestBody sent details in json format not visible to user, cannot work in getmapping
-    ResponseEntity<Todo> createUser(@RequestBody Todo todo)
+    @PutMapping("/change")    //the details gets updated using pathvariable
+    ResponseEntity<Todo> updateTodo(@RequestBody Todo todo )
     {
-        todoService.createTodo(todo);
-        return new ResponseEntity<>(todoService.createTodo(todo ), HttpStatus.CREATED);
-    }
-
-    @PutMapping("/{id}")    //the details gets updated using pathvariable
-    String updateUser(@PathVariable long id)
-    {
-        return("updates "+ id);
+        return new ResponseEntity<>(todoService.updateTodo(todo),HttpStatus.ACCEPTED);
     }
 
     @DeleteMapping("/{id}")
-    String deleteUser(@PathVariable long id)
+    void deleteTodo(@PathVariable long id)
     {
-        return ("deleted " +id);
+        todoService.deleteTodo(id);
     }
+
+    @GetMapping("/page")
+    ResponseEntity<Page<Todo>> getTodopage(@RequestParam int page, @RequestParam int size)
+    {
+        return new ResponseEntity<>(todoService.getallTodopage(page,size),HttpStatus.OK);
+    }
+
 }
