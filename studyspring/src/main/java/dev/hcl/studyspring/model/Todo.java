@@ -18,10 +18,6 @@ public class Todo {
     @NotBlank
     @NotNull
     String title;
-    @NotBlank
-    @NotNull
-    String description;
+
     Boolean isCompleted; 
-    @Email
-    String email;
 }

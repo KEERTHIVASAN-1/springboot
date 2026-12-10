@@ -26,12 +26,11 @@ public class TodoController {
     @Autowired
     private TodoService todoService;
 
-    // @GetMapping("/strange") //To use GET of /strange comes means Cape will be printed
-    // String gettodo()
-    // {
-    //     todoService.printtodo();
-    //     return ("Cape");
-    // }
+    @GetMapping("/strange") //To use GET of /strange comes means Cape will be printed
+    String gettodo()
+    {
+        return ("Cape");
+    }
 
     // @GetMapping ("/wong") //same as above
     // String gettodoass()
